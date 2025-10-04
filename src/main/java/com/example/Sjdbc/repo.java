@@ -21,8 +21,7 @@ public class repo {
     private RowMapper<Employee> romapper = new RowMapper<Employee>() {
         @Override
         public Employee mapRow(ResultSet rs, int rowNum) throws SQLException {
-            return new Employee(rs.getInt("id"),
-                    rs.getString("name"),
+            return new Employee(rs.getString("name"),
                     rs.getNString("department"));
         }
     };
