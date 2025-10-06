@@ -1,6 +1,7 @@
 package com.example.Sjdbc;
 
 
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
@@ -16,6 +17,16 @@ public class repo {
 
     @Autowired
     private JdbcTemplate jdbcTemplate;
+
+
+    @PostConstruct
+    public void init() {
+        jdbcTemplate.execute("CREATE TABLE IF NOT EXISTS employees (" +
+                "id INT PRIMARY KEY AUTO_INCREMENT, " +
+                "name VARCHAR(100), " +
+                "department VARCHAR(100))");
+    }
+
 
 
     private RowMapper<Employee> romapper = new RowMapper<Employee>() {
